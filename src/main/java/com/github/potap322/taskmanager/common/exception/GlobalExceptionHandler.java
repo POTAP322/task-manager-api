@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -70,6 +71,13 @@ public class GlobalExceptionHandler {
         );
 
         problemDetail.setProperty("errors", errors);
+        return problemDetail;
+    }
+    @ExceptionHandler(AuthenticationException.class)
+    public ProblemDetail handleAuthenticationFailed(AuthenticationException exception){
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Invalid username or password");
+        problemDetail.setTitle("Unauthorized");
+
         return problemDetail;
     }
 
